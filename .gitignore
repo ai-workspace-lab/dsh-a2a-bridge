@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+*.tgz
+*.zip
+coverage/
+dist/
+.env
+.env.*
+!.env.example
+.local/
+tasks.json
+tasks.json.tmp
+bridge.db
+bridge.db-wal
+bridge.db-shm
