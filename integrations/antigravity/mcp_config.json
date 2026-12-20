@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "bridge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ai-workspace-lab/dsh-a2a-bridge",
+        "mcp"
+      ]
+    },
+    "codex": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ai-workspace-lab/dsh-a2a-bridge",
+        "codex-mcp"
+      ]
+    }
+  }
+}
