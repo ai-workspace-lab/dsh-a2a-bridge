@@ -1,0 +1,17 @@
+{
+  "name": "dsh-a2a-bridge",
+  "version": "0.1.0",
+  "description": "Peer-neutral A2A interconnect and pluggable RAG/Task-Board bridge for coordinating Codex with Antigravity (AGY), DeepSeek Harness (DSH), and remote A2A peers.",
+  "requires_local_executor": true,
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "DSH A2A Bridge",
+    "shortDescription": "Delegate A2A tasks and share neutral RAG/Board context across agents",
+    "defaultPrompt": [
+      "Check A2A peer health (AGY, DSH, remote peers) and resume shared task board context."
+    ],
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

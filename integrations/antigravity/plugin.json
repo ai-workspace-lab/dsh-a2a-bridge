@@ -1,0 +1,31 @@
+{
+  "name": "dsh-a2a-bridge",
+  "displayName": "DSH A2A Bridge",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "description": "Peer-neutral A2A (Agent-to-Agent) interconnect and pluggable RAG/Task-Board bridge for Codex, Antigravity (AGY), DeepSeek Harness (DSH), and remote A2A peers, paired with an optional dedicated Codex-as-MCP wrapper.",
+  "suggestedPrompts": [
+    "Check A2A peer health (Codex, AGY, DSH) and neutral state backend status",
+    "Run a read-only Codex code review on my uncommitted changes",
+    "Resume shared task board context and search workspace RAG knowledge before delegating work"
+  ],
+  "author": {
+    "name": "ai-workspace-lab",
+    "url": "https://github.com/ai-workspace-lab/dsh-a2a-bridge"
+  },
+  "keywords": [
+    "a2a",
+    "agent-to-agent",
+    "multi-agent",
+    "codex",
+    "antigravity",
+    "deepseek-harness",
+    "mcp",
+    "rag",
+    "task-board",
+    "qmd"
+  ],
+  "homepage": "https://github.com/ai-workspace-lab/dsh-a2a-bridge",
+  "repository": "https://github.com/ai-workspace-lab/dsh-a2a-bridge",
+  "license": "MIT"
+}
