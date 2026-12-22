@@ -69,7 +69,7 @@ async function main() {
 
   switch (command) {
     case 'mesh': {
-      const { createMeshServer } = await import('../lib/mesh.ts')
+      const { createMeshServer } = await import('../lib/mesh.mjs')
       const configPath = parseFlag(rest, '--config')
       if (!configPath) throw new Error('mesh requires --config <file>')
       const host = parseFlag(rest, '--host', '127.0.0.1')
