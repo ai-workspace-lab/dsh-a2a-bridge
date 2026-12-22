@@ -1,0 +1,45 @@
+{
+  "name": "@ai-workspace-lab/dsh-a2a-bridge",
+  "version": "0.1.0",
+  "description": "Peer-neutral A2A + MCP bridge connecting Codex CLI, Antigravity (AGY), DeepSeek Harness (DSH), and optional neutral RAG/Task-Board backends.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "dsh-a2a-bridge": "bin/a2a-bridge.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check bin/a2a-bridge.mjs lib/*.mjs lib/backends/*.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "integrations/antigravity",
+    "integrations/codex",
+    "README.md",
+    "README.zh-CN.md",
+    "docs/*.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "a2a",
+    "mcp",
+    "codex",
+    "antigravity",
+    "agy",
+    "dsh",
+    "multi-agent",
+    "rag"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shipyard-products/dsh-a2a-bridge.git"
+  },
+  "homepage": "https://github.com/shipyard-products/dsh-a2a-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/shipyard-products/dsh-a2a-bridge/issues"
+  }
+}
