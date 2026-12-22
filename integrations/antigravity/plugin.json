@@ -11,7 +11,7 @@
   ],
   "author": {
     "name": "ai-workspace-lab",
-    "url": "https://github.com/ai-workspace-lab/dsh-a2a-bridge"
+    "url": "https://github.com/shipyard-products/dsh-a2a-bridge"
   },
   "keywords": [
     "a2a",
@@ -25,7 +25,7 @@
     "task-board",
     "qmd"
   ],
-  "homepage": "https://github.com/ai-workspace-lab/dsh-a2a-bridge",
-  "repository": "https://github.com/ai-workspace-lab/dsh-a2a-bridge",
+  "homepage": "https://github.com/shipyard-products/dsh-a2a-bridge",
+  "repository": "https://github.com/shipyard-products/dsh-a2a-bridge",
   "license": "MIT"
 }

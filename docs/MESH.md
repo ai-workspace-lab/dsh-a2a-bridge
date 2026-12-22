@@ -26,7 +26,7 @@ MCP 地址为 `http://127.0.0.1:41412/mcp`。远程访问用 `--host` 指定监�
 在安装 Python 3、Go 和 Node.js 22+ 的开发机上运行跨语言联调：
 
 ```sh
-python3 examples/mesh/smoke.py
+node examples/mesh/smoke.mjs
 ```
 
 脚本用临时端口启动三个独立进程，验证 Python 与 Go 两端的发现、派发、状态、产物与取消，并经同一个 MCP 入口完成 Go → Python → Go 的产物接力。示例 Agent 使用内存存储和回环监听，适用于本地互操作验证。

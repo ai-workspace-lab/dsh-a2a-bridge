@@ -36,10 +36,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ai-workspace-lab/dsh-a2a-bridge.git"
+    "url": "https://github.com/shipyard-products/dsh-a2a-bridge.git"
   },
-  "homepage": "https://github.com/ai-workspace-lab/dsh-a2a-bridge#readme",
+  "homepage": "https://github.com/shipyard-products/dsh-a2a-bridge#readme",
   "bugs": {
-    "url": "https://github.com/ai-workspace-lab/dsh-a2a-bridge/issues"
+    "url": "https://github.com/shipyard-products/dsh-a2a-bridge/issues"
   }
 }
