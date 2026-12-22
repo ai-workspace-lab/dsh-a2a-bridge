@@ -30,3 +30,12 @@ node examples/mesh/smoke.mjs
 ```
 
 脚本用临时端口启动三个独立进程，验证 Python 与 Go 两端的发现、派发、状态、产物与取消，并经同一个 MCP 入口完成 Go → Python → Go 的产物接力。示例 Agent 使用内存存储和回环监听，适用于本地互操作验证。
+
+`mesh` 的核心使用 TypeScript，由 Node.js 22.18+ 原生加载。Codex 可将它注册为远程 MCP 服务。在 Codex 的 `config.toml` 中加入：
+
+```toml
+[mcp_servers.a2a_mesh]
+url = "http://127.0.0.1:41412/mcp"
+```
+
+启用 Bearer 鉴权时，在该配置段增加 `bearer_token_env_var = "A2A_MESH_CLIENT_TOKEN"`，并通过 Codex 进程的环境注入令牌。服务端与客户端分别配置凭据。

@@ -10,7 +10,6 @@
 //   rag        Query the configured neutral RAG backend
 
 import { readFileSync } from 'node:fs'
-import { createMeshServer } from '../lib/mesh.mjs'
 import { A2ATaskManager, buildAgentCard, createA2AHttpServer } from '../lib/a2a-server.mjs'
 import { extractTaskText, fetchRemoteAgentCard, getPeersStatus } from '../lib/adapters.mjs'
 import { createStateBackend } from '../lib/backends/interface.mjs'
@@ -70,6 +69,7 @@ async function main() {
 
   switch (command) {
     case 'mesh': {
+      const { createMeshServer } = await import('../lib/mesh.ts')
       const configPath = parseFlag(rest, '--config')
       if (!configPath) throw new Error('mesh requires --config <file>')
       const host = parseFlag(rest, '--host', '127.0.0.1')

@@ -2,7 +2,7 @@ import { once } from 'node:events'
 import { createServer } from 'node:http'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createMeshServer } from '../lib/mesh.mjs'
+import { createMeshServer } from '../lib/mesh.ts'
 
 async function listen(t, server) {
   t.after(() => server.close())

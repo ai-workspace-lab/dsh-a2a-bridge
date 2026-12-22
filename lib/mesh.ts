@@ -1,5 +1,16 @@
 import { createServer } from 'node:http'
+import type { OutgoingHttpHeaders } from 'node:http'
 import { randomUUID, timingSafeEqual } from 'node:crypto'
+
+type PeerConfig = { url: string; cardUrl?: string; tokenEnv?: string }
+type Peer = { rpc: URL; card: URL; token?: string }
+type MeshOptions = {
+  config?: Record<string, PeerConfig>
+  env?: NodeJS.ProcessEnv
+  host?: string
+  token?: string
+}
+type MessageArguments = Record<string, string>
 
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26']
 const limit = 1024 * 1024
@@ -20,7 +31,7 @@ const tools = Object.entries(operations).map(([name, [description, properties, r
   name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false },
 }))
 
-async function readJson(stream) {
+async function readJson(stream: AsyncIterable<Uint8Array | string>) {
   const chunks = []
   let size = 0
   for await (const chunk of stream) {
@@ -32,7 +43,7 @@ async function readJson(stream) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
-function configuredUrl(value) {
+function configuredUrl(value: string | URL) {
   const url = new URL(value)
   const local = ['127.0.0.1', '[::1]'].includes(url.hostname)
   if ((!local && url.protocol !== 'https:') ||
@@ -42,7 +53,7 @@ function configuredUrl(value) {
   return url
 }
 
-function loadPeers(config, env) {
+function loadPeers(config: MeshOptions['config'], env: NodeJS.ProcessEnv): Map<string, Peer> {
   if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Expected an agent map')
   return new Map(Object.entries(config).map(([name, entry]) => {
     if (!/^[a-zA-Z0-9_-]+$/.test(name)) throw new Error('Invalid agent name')
@@ -55,7 +66,7 @@ function loadPeers(config, env) {
   }))
 }
 
-async function request(url, { headers, ...options } = {}) {
+async function request(url: URL, { headers, ...options }: { headers?: Record<string, string>; method?: string; body?: string } = {}) {
   const response = await fetch(url, {
     ...options, redirect: 'error', signal: AbortSignal.timeout(10_000),
     headers: { accept: 'application/json', ...headers },
@@ -64,10 +75,11 @@ async function request(url, { headers, ...options } = {}) {
     await response.body?.cancel()
     throw new Error(`Agent returned HTTP ${response.status}`)
   }
+  if (!response.body) throw new Error('Missing upstream response body')
   return readJson(response.body)
 }
 
-async function invoke(peers, name, args = {}) {
+async function invoke(peers: Map<string, Peer>, name: string, args: MessageArguments = {}) {
   const tool = tools.find(tool => tool.name === name)
   if (!tool || !args || typeof args !== 'object' || Array.isArray(args) ||
       tool.inputSchema.required.some(key => !Object.hasOwn(args, key)) ||
@@ -81,7 +93,7 @@ async function invoke(peers, name, args = {}) {
   if (name === 'a2a_agent_card') return request(peer.card)
 
   const id = randomUUID()
-  const headers = { 'content-type': 'application/json' }
+  const headers: Record<string, string> = { 'content-type': 'application/json' }
   if (peer.token) headers.authorization = `Bearer ${peer.token}`
   let method, params
   if (name === 'a2a_send') {
@@ -106,13 +118,13 @@ async function invoke(peers, name, args = {}) {
 
 export function createMeshServer({
   config, env = process.env, host = '127.0.0.1', token = env.A2A_BRIDGE_TOKEN,
-} = {}) {
+}: MeshOptions = {}) {
   if (!['127.0.0.1', '::1'].includes(host) && !token) throw new Error('Remote listening requires A2A_BRIDGE_TOKEN')
   const peers = loadPeers(config, env)
   const expected = token ? Buffer.from(`Bearer ${token}`) : null
 
   return createServer({ requestTimeout: 15_000 }, async (req, res) => {
-    const respond = (status, body, headers) => {
+    const respond = (status: number, body?: object, headers?: OutgoingHttpHeaders) => {
       res.writeHead(status, { 'cache-control': 'no-store', ...(body && { 'content-type': 'application/json' }), ...headers })
       res.end(body ? JSON.stringify(body) : undefined)
     }
@@ -155,7 +167,7 @@ export function createMeshServer({
           const data = await invoke(peers, message.params?.name, message.params?.arguments)
           result = { content: [{ type: 'text', text: JSON.stringify(data) }] }
         } catch (error) {
-          result = { isError: true, content: [{ type: 'text', text: error.message }] }
+          result = { isError: true, content: [{ type: 'text', text: error instanceof Error ? error.message : 'Agent request failed' }] }
         }
         break
       }
