@@ -9,6 +9,8 @@
 //   send       Dispatch a one-shot A2A task from the command line
 //   rag        Query the configured neutral RAG backend
 
+import { readFileSync } from 'node:fs'
+import { createMeshServer } from '../lib/mesh.mjs'
 import { A2ATaskManager, buildAgentCard, createA2AHttpServer } from '../lib/a2a-server.mjs'
 import { extractTaskText, fetchRemoteAgentCard, getPeersStatus } from '../lib/adapters.mjs'
 import { createStateBackend } from '../lib/backends/interface.mjs'
@@ -45,6 +47,7 @@ function printUsage(stream = process.stderr) {
       'Usage: dsh-a2a-bridge <command> [options]',
       '',
       'Commands:',
+      '  mesh --config <file> [--host 127.0.0.1] [--port 41412] Start the standalone HTTP MCP-to-A2A bridge',
       '  mcp                                    Start shared peer-neutral stdio MCP server',
       '  codex-mcp                              Start dedicated single-peer Codex-as-MCP stdio server',
       '  serve [--host 127.0.0.1] [--port 41410] Start A2A HTTP + JSON-RPC 2.0 gateway',
@@ -66,6 +69,16 @@ async function main() {
   }
 
   switch (command) {
+    case 'mesh': {
+      const configPath = parseFlag(rest, '--config')
+      if (!configPath) throw new Error('mesh requires --config <file>')
+      const host = parseFlag(rest, '--host', '127.0.0.1')
+      const port = Number(parseFlag(rest, '--port', '41412'))
+      const config = JSON.parse(readFileSync(configPath, 'utf8'))
+      createMeshServer({ host, config }).listen(port, host)
+      return
+    }
+
     case 'mcp':
       startMcpStdioServer()
       return

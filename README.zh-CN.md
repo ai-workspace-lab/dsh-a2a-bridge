@@ -85,3 +85,5 @@
 ## 许可证
 
 [MIT](LICENSE)
+
+[Standalone A2A + MCP mesh / 常驻服务网格](docs/MESH.md)
